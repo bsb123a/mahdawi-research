@@ -188,7 +188,7 @@
       font-size: 0.82rem;
       direction: ltr;
       text-align: left;
-      min-height: 82px;
+      min-height: 112px;
     }
   </style>
 </head>
@@ -200,7 +200,7 @@
         <div class="sub">النظام التحقيقي المرتبط بـ «المكتبة المهدوية»</div>
       </div>
       <div class="actions">
-        <a id="libraryHomeBtn" class="btn" href="#">المكتبة الرئيسية</a>
+        <a id="libraryHomeBtn" class="btn" href="https://bsb123a.github.io/Mahdawi-library">المكتبة الرئيسية</a>
         <button id="reloadIndexBtn" class="btn" type="button">تحديث الفهرس</button>
       </div>
     </header>
@@ -275,10 +275,10 @@
           <h2 style="margin:0 0 10px; font-size:1.05rem;">إعدادات الربط مع المكتبة</h2>
 
           <label for="libraryBaseInput">رابط موقع المكتبة الأساسي</label>
-          <input id="libraryBaseInput" type="url" placeholder="https://USERNAME.github.io/library" />
+          <input id="libraryBaseInput" type="url" value="https://bsb123a.github.io/Mahdawi-library" />
 
           <label for="booksPathInput" style="margin-top:10px;">مسار ملف الفهرس داخل المكتبة</label>
-          <input id="booksPathInput" type="text" placeholder="books.json أو data/books.json" />
+          <input id="booksPathInput" type="text" value="data/books.json" />
 
           <div class="actions" style="margin-top:10px;">
             <button id="saveBridgeBtn" class="btn primary" type="button">حفظ واختبار الربط</button>
@@ -299,9 +299,9 @@
       cachedBooks: "mahdawi_research_books_cache_v1"
     };
 
-    // عدّل القيمة الافتراضية أدناه إلى رابط مكتبتك على GitHub Pages
-    const DEFAULT_LIBRARY_BASE = "https://USERNAME.github.io/library";
-    const DEFAULT_BOOKS_PATH = "books.json";
+    const DEFAULT_LIBRARY_BASE = "https://bsb123a.github.io/Mahdawi-library";
+    const DEFAULT_BOOKS_PATH = "data/books.json";
+    const RESEARCH_BASE_URL = "https://bsb123a.github.io/mahdawi-research/";
 
     const params = new URLSearchParams(window.location.search);
     const initialBookId = params.get("book") || "";
@@ -342,7 +342,8 @@
     }
 
     function normalizePath(path) {
-      return (path || DEFAULT_BOOKS_PATH).trim().replace(/^\/+/, "");
+      const cleaned = (path || DEFAULT_BOOKS_PATH).trim().replace(/^\/+/, "");
+      return cleaned.endsWith(".jso") ? `${cleaned}n` : cleaned;
     }
 
     function getBridgeConfig() {
@@ -373,8 +374,7 @@
     }
 
     function buildResearchUrl(bookId) {
-      const researchBase = `${window.location.origin}${window.location.pathname}`;
-      const url = new URL(researchBase);
+      const url = new URL(RESEARCH_BASE_URL);
       if (bookId) url.searchParams.set("book", bookId);
       const q = els.queryInput.value.trim();
       if (q) url.searchParams.set("query", q);
@@ -386,14 +386,16 @@
     }
 
     function updateBridgeSnippet() {
-      const researchBase = `${window.location.origin}${window.location.pathname}`;
       els.bridgeSnippet.value =
-`function openInResearch(bookId, query = "") {
-  const u = new URL("${researchBase}");
+`<button type="button" onclick="openInResearch(currentBook.id)">تحقيق / أسانيد</button>
+<script>
+function openInResearch(bookId, query = "") {
+  const u = new URL("${RESEARCH_BASE_URL}");
   if (bookId) u.searchParams.set("book", bookId);
   if (query) u.searchParams.set("query", query);
   window.open(u.toString(), "_blank", "noopener");
-}`;
+}
+<\/script>`;
     }
 
     function resolveEpubUrl(epubField, baseUrl) {
@@ -484,7 +486,7 @@
           setStatus(`تعذر الوصول المباشر (${err.message}) — تم عرض النسخة المحفوظة محلياً (${books.length} كتاب).`, "warn");
         } else {
           els.bookSelect.innerHTML = `<option value="">تعذر تحميل الفهرس</option>`;
-          setStatus(`فشل الربط (${err.message}). تأكد من رابط المكتبة وملف books.json.`, "err");
+          setStatus(`فشل الربط (${err.message}). تأكد من وجود الملف data/books.json في المستودع.`, "err");
         }
       }
     }
