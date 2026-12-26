@@ -1,0 +1,33 @@
+name: Build Research Indexes
+on:
+  workflow_dispatch:
+    inputs:
+      limit_books:
+        description: "عدد الكتب للفهرسة في هذه الجولة"
+        required: false
+        default: "5"
+  schedule:
+    - cron: "0 3 * * 0"
+
+permissions:
+  contents: write
+
+jobs:
+  index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run EPUB indexer
+        env:
+          LIMIT_BOOKS: ${{ github.event.inputs.limit_books || '5' }}
+        run: python3 scripts/build_indexes.py --limit-books "$LIMIT_BOOKS"
+      - name: Commit updated data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/narrators.json data/verses.json data/chunks/
+          git diff --cached --quiet || git commit -m "chore: update research indexes"
+          git push
