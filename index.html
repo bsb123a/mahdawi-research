@@ -3,522 +3,362 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مختبر التحقيق والأسانيد — المكتبة المهدوية</title>
+  <title>مختبر التحقيق — المكتبة المهدوية</title>
   <style>
     :root {
       --bg: #0b1220;
       --panel: #111b2e;
-      --panel-2: #162238;
+      --panel-2: #17253d;
       --text: #e6edf7;
       --muted: #93a4bc;
       --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.14);
-      --warn: #f59e0b;
-      --err: #f87171;
+      --accent-soft: rgba(16, 185, 129, 0.15);
+      --gold: #eab308;
+      --add: rgba(16, 185, 129, 0.22);
+      --del: rgba(239, 68, 68, 0.24);
       --border: #253654;
     }
-
     * { box-sizing: border-box; }
-
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
       background: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.7;
     }
-
-    .wrap {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 20px;
+    .app { max-width: 1280px; margin: 0 auto; padding: 16px; }
+    .topbar {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; align-items: center;
+      padding-bottom: 12px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
     }
-
-    header {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .brand h1 {
-      margin: 0;
-      font-size: 1.35rem;
-      color: var(--accent);
-    }
-
-    .brand .sub {
-      color: var(--muted);
-      font-size: 0.88rem;
-    }
-
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      align-items: center;
-    }
-
+    .topbar h1 { margin: 0; font-size: 1.25rem; color: var(--accent); }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .btn, a.btn {
-      background: var(--panel-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 13px;
-      border-radius: 8px;
-      text-decoration: none;
-      font-size: 0.9rem;
-      cursor: pointer;
+      background: var(--panel-2); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; text-decoration: none; font-size: 0.88rem; cursor: pointer;
     }
-
-    .btn.primary {
-      background: var(--accent);
-      color: #062118;
-      border-color: var(--accent);
-      font-weight: 700;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 16px;
-    }
-
-    @media (max-width: 820px) {
-      .grid { grid-template-columns: 1fr; }
-    }
-
+    .btn.primary { background: var(--accent); color: #052016; border-color: var(--accent); font-weight: 700; }
+    .layout { display: grid; grid-template-columns: 310px 1fr 310px; gap: 12px; }
+    @media (max-width: 1080px) { .layout { grid-template-columns: 1fr; } }
     .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin-bottom: 12px;
     }
-
-    label {
-      display: block;
-      font-size: 0.9rem;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin: 8px 0 4px; }
     select, input, textarea {
-      width: 100%;
-      background: var(--bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 10px 12px;
-      font-size: 0.95rem;
+      width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 9px 10px; font-size: 0.92rem; font-family: inherit;
     }
-
-    .row-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 600px) {
-      .row-2 { grid-template-columns: 1fr; }
-    }
-
-    .status {
-      margin-top: 10px;
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-
-    .status.ok { color: var(--accent); }
-    .status.warn { color: var(--warn); }
-    .status.err { color: var(--err); }
-
-    .tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-
+    textarea { min-height: 120px; resize: vertical; }
+    .tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .tab {
-      background: var(--bg);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 7px 12px;
-      border-radius: 8px;
-      cursor: pointer;
-      font-size: 0.9rem;
+      background: var(--bg); color: var(--muted); border: 1px solid var(--border);
+      padding: 7px 12px; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
     }
-
-    .tab.active {
-      background: var(--accent-soft);
-      color: var(--accent);
-      border-color: var(--accent);
-      font-weight: 700;
+    .tab.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); font-weight: 700; }
+    .graph-box {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      min-height: 220px; overflow-x: auto;
     }
-
-    .pill {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--accent);
-      padding: 3px 9px;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      margin-inline-end: 6px;
-      margin-top: 6px;
+    .chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .node {
+      background: var(--panel-2); border: 1px solid var(--accent); border-radius: 10px;
+      padding: 8px 12px; cursor: pointer; font-size: 0.9rem;
     }
-
-    code {
-      direction: ltr;
-      unicode-bidi: isolate;
-      background: var(--bg);
-      padding: 2px 6px;
-      border-radius: 5px;
-      font-size: 0.85rem;
-      color: #a7f3d0;
+    .node.selected { outline: 2px solid var(--gold); }
+    .edge { color: var(--muted); font-size: 0.82rem; font-weight: 700; }
+    .diff-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 720px) { .diff-grid { grid-template-columns: 1fr; } }
+    .diff-out {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px;
+      padding: 12px; min-height: 130px; white-space: pre-wrap;
     }
-
-    .snippet {
-      margin-top: 10px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.82rem;
-      direction: ltr;
-      text-align: left;
-      min-height: 112px;
+    ins { background: var(--add); color: #a7f3d0; text-decoration: none; padding: 1px 3px; border-radius: 4px; }
+    del { background: var(--del); color: #fecaca; text-decoration: line-through; padding: 1px 3px; border-radius: 4px; }
+    .note-item {
+      background: var(--bg); border: 1px solid var(--border); border-right: 3px solid var(--gold);
+      border-radius: 8px; padding: 9px; margin-bottom: 8px; font-size: 0.86rem;
     }
+    .status { font-size: 0.84rem; color: var(--muted); margin-top: 8px; }
+    .ok { color: var(--accent); }
+    .warn { color: var(--gold); }
+    code { direction: ltr; unicode-bidi: isolate; color: #a7f3d0; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
-      <div class="brand">
-        <h1>مختبر التحقيق والأسانيد</h1>
-        <div class="sub">النظام التحقيقي المرتبط بـ «المكتبة المهدوية»</div>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <h1>مختبر التحقيق والأسانيد — المكتبة المهدوية</h1>
+        <div id="status" class="status">جاري تحميل فهرس المكتبة...</div>
       </div>
-      <div class="actions">
-        <a id="libraryHomeBtn" class="btn" href="https://bsb123a.github.io/Mahdawi-library">المكتبة الرئيسية</a>
-        <button id="reloadIndexBtn" class="btn" type="button">تحديث الفهرس</button>
+      <div class="row">
+        <a class="btn" href="https://bsb123a.github.io/Mahdawi-library/">المكتبة</a>
+        <button id="exportMdBtn" class="btn primary" type="button">تصدير ملف البحث (MD)</button>
       </div>
     </header>
 
-    <div class="grid">
-      <div>
+    <div class="layout">
+      <!-- العمود الأيمن: الكتاب والفهرس -->
+      <aside>
         <div class="card">
-          <div class="tabs" role="tablist">
-            <button class="tab active" data-tab="isnad" type="button">محرك الأسانيد</button>
-            <button class="tab" data-tab="diff" type="button">مقارنة النصوص</button>
-            <button class="tab" data-tab="verses" type="button">فهرس الآيات</button>
-          </div>
+          <label for="bookSelect">الكتاب المحدد</label>
+          <select id="bookSelect"></select>
 
-          <label for="bookSelect">الكتاب المحدد من المكتبة</label>
-          <select id="bookSelect">
-            <option value="">جاري التحميل...</option>
-          </select>
+          <label for="chunkSelect">الجزء / المقطع المفهرس (اختياري)</label>
+          <select id="chunkSelect"><option value="">إدخال يدوي / لصق نص</option></select>
 
-          <div class="row-2">
-            <div>
-              <label for="queryInput">كلمة بحث / راوٍ / آية</label>
-              <input id="queryInput" type="text" placeholder="مثال: زرارة أو البقرة:124" />
-            </div>
-            <div>
-              <label for="compareSelect">كتاب للمقارنة (اختياري)</label>
-              <select id="compareSelect">
-                <option value="">-- بدون مقارنة --</option>
-              </select>
-            </div>
-          </div>
-
-          <div id="statusBox" class="status">جاري الربط مع فهرس المكتبة...</div>
+          <label for="searchInput">بحث سريع (راوٍ / كلمة / آية)</label>
+          <input id="searchInput" type="search" placeholder="مثال: زرارة، 2:124، الكشي" />
+          <div id="metaInfo" class="status"></div>
         </div>
+      </aside>
 
-        <div class="card" id="detailsCard" style="display:none;">
-          <h2 id="bookTitle" style="margin:0 0 6px; font-size:1.15rem;"></h2>
-          <div id="bookMeta" style="color:var(--muted); font-size:0.9rem;"></div>
-          <p id="bookSummary" style="margin:10px 0;"></p>
-          <div id="badges"></div>
-
-          <hr style="border:0; border-top:1px solid var(--border); margin:14px 0;" />
-
-          <div id="panel-isnad" class="tool-panel">
-            <strong>محرك الأسانيد (جاهز لبيانات <code>/data/index_narrators.json</code>):</strong>
-            <p style="color:var(--muted); margin:6px 0 0;">
-              عند إضافة ملفات الفهرسة المسبقة، سيفكك هذا القسم سلسلة الرواة ويربطها بـ <em>رجال الكشي</em> و<em>اختيار معرفة الرجال</em>.
-            </p>
-          </div>
-
-          <div id="panel-diff" class="tool-panel" style="display:none;">
-            <strong>مقارنة النصوص بين الكتب:</strong>
-            <p style="color:var(--muted); margin:6px 0 0;">
-              اختر كتاباً ثانياً من القائمة أعلاه لمقارنة الأبواب والروايات المتقابلة (مثل الكافي والاستبصار).
-            </p>
-          </div>
-
-          <div id="panel-verses" class="tool-panel" style="display:none;">
-            <strong>فهرس الآيات عبر التفاسير:</strong>
-            <p style="color:var(--muted); margin:6px 0 0;">
-              يربط رقم السورة والآية بمواضعها في <em>التبيان</em> و<em>تفسير العياشي</em> و<em>تفسير القمي</em>.
-            </p>
-          </div>
-
-          <div style="margin-top:14px; font-size:0.88rem;">
-            رابط ملف EPUB المصدر: <code id="epubUrlCode">-</code>
-          </div>
-        </div>
-      </div>
-
-      <div>
+      <!-- العمود الأوسط: الأدوات العملية -->
+      <main>
         <div class="card">
-          <h2 style="margin:0 0 10px; font-size:1.05rem;">إعدادات الربط مع المكتبة</h2>
-
-          <label for="libraryBaseInput">رابط موقع المكتبة الأساسي</label>
-          <input id="libraryBaseInput" type="url" value="https://bsb123a.github.io/Mahdawi-library" />
-
-          <label for="booksPathInput" style="margin-top:10px;">مسار ملف الفهرس داخل المكتبة</label>
-          <input id="booksPathInput" type="text" value="data/books.json" />
-
-          <div class="actions" style="margin-top:10px;">
-            <button id="saveBridgeBtn" class="btn primary" type="button">حفظ واختبار الربط</button>
-            <button id="copyLinkBtn" class="btn" type="button">نسخ رابط الكتاب</button>
+          <div class="tabs">
+            <button class="tab active" data-tab="isnad">1. محرك الأسانيد</button>
+            <button class="tab" data-tab="diff">2. مقارنة النصوص (Diff)</button>
+            <button class="tab" data-tab="verses">3. فهرس الآيات</button>
           </div>
 
-          <label for="bridgeSnippet" style="margin-top:14px;">كود الزر لوضعه داخل موقع المكتبة</label>
-          <textarea id="bridgeSnippet" class="snippet" readonly></textarea>
+          <!-- تبويب الأسانيد -->
+          <section id="tab-isnad">
+            <label for="isnadText">نص الرواية أو السند</label>
+            <textarea id="isnadText">محمد بن يحيى، عن أحمد بن محمد، عن علي بن الحكم، عن أبان بن عثمان، عن زرارة، عن أبي جعفر (ع) قال: ...</textarea>
+            <div class="row" style="margin-top:8px;">
+              <button id="parseIsnadBtn" class="btn primary" type="button">تفكيك السند وبناء الرسم</button>
+              <button id="saveIsnadQuoteBtn" class="btn" type="button">حفظ في مساحة العمل</button>
+            </div>
+            <label style="margin-top:12px;">سلسلة النقل (انقر على أي راوٍ لفحصه في اليسار)</label>
+            <div id="graphBox" class="graph-box"></div>
+          </section>
+
+          <!-- تبويب المقارنة -->
+          <section id="tab-diff" style="display:none;">
+            <div class="diff-grid">
+              <div>
+                <label for="diffA">النص الأول (مثال: الكافي / التهذيب)</label>
+                <textarea id="diffA">عدة من أصحابنا، عن أحمد بن محمد، عن علي بن الحكم، عن أبان بن عثمان، عن زرارة.</textarea>
+              </div>
+              <div>
+                <label for="diffB">النص الثاني (مثال: الاستبصار / الوسائل)</label>
+                <textarea id="diffB">محمد بن يحيى، عن أحمد بن محمد بن عيسى، عن علي بن الحكم، عن أبان، عن زرارة بن أعين.</textarea>
+              </div>
+            </div>
+            <div class="row" style="margin-top:8px;">
+              <button id="runDiffBtn" class="btn primary" type="button">مقارنة الفروق</button>
+            </div>
+            <label style="margin-top:12px;">نتيجة المقارنة (إضافة أخضر / حذف أحمر)</label>
+            <div id="diffOut" class="diff-out"></div>
+          </section>
+
+          <!-- تبويب الآيات -->
+          <section id="tab-verses" style="display:none;">
+            <label for="verseKey">رقم السورة:الآية</label>
+            <div class="row">
+              <input id="verseKey" type="text" value="2:124" style="max-width:180px;" />
+              <button id="lookupVerseBtn" class="btn primary" type="button">استعراض المواضع</button>
+            </div>
+            <div id="verseResults" class="graph-box" style="margin-top:10px;"></div>
+          </section>
         </div>
-      </div>
+      </main>
+
+      <!-- العمود الأيسر: بطاقة الراوي ومساحة العمل -->
+      <aside>
+        <div class="card">
+          <h3 style="margin:0 0 6px; font-size:1rem;">بطاقة الراوي / التحقيق</h3>
+          <div id="narratorCard" class="status">اختر راوياً من الرسم البياني لعرض ملاحظات الرجال والتوثيق.</div>
+        </div>
+        <div class="card">
+          <h3 style="margin:0 0 6px; font-size:1rem;">مساحة العمل (<span id="notesCount">0</span>)</h3>
+          <div id="notesList"></div>
+        </div>
+      </aside>
     </div>
   </div>
 
   <script>
-    const STORAGE_KEYS = {
-      baseUrl: "mahdawi_research_library_base",
-      booksPath: "mahdawi_research_books_path",
-      cachedBooks: "mahdawi_research_books_cache_v1"
-    };
-
-    const DEFAULT_LIBRARY_BASE = "https://bsb123a.github.io/Mahdawi-library";
-    const DEFAULT_BOOKS_PATH = "data/books.json";
-    const RESEARCH_BASE_URL = "https://bsb123a.github.io/mahdawi-research/";
-
-    const params = new URLSearchParams(window.location.search);
-    const initialBookId = params.get("book") || "";
-    const initialQuery = params.get("query") || "";
-    const initialCompareId = params.get("compare") || "";
-    const initialTab = params.get("tab") || "isnad";
+    const LIB_BASE = "https://bsb123a.github.io/Mahdawi-library";
+    const RESEARCH_BASE = "https://bsb123a.github.io/mahdawi-research";
+    const params = new URLSearchParams(location.search);
 
     const els = {
-      libraryHomeBtn: document.getElementById("libraryHomeBtn"),
-      reloadIndexBtn: document.getElementById("reloadIndexBtn"),
+      status: document.getElementById("status"),
       bookSelect: document.getElementById("bookSelect"),
-      compareSelect: document.getElementById("compareSelect"),
-      queryInput: document.getElementById("queryInput"),
-      statusBox: document.getElementById("statusBox"),
-      detailsCard: document.getElementById("detailsCard"),
-      bookTitle: document.getElementById("bookTitle"),
-      bookMeta: document.getElementById("bookMeta"),
-      bookSummary: document.getElementById("bookSummary"),
-      badges: document.getElementById("badges"),
-      epubUrlCode: document.getElementById("epubUrlCode"),
-      libraryBaseInput: document.getElementById("libraryBaseInput"),
-      booksPathInput: document.getElementById("booksPathInput"),
-      saveBridgeBtn: document.getElementById("saveBridgeBtn"),
-      copyLinkBtn: document.getElementById("copyLinkBtn"),
-      bridgeSnippet: document.getElementById("bridgeSnippet"),
-      tabs: Array.from(document.querySelectorAll(".tab")),
-      panels: {
-        isnad: document.getElementById("panel-isnad"),
-        diff: document.getElementById("panel-diff"),
-        verses: document.getElementById("panel-verses")
-      }
+      chunkSelect: document.getElementById("chunkSelect"),
+      searchInput: document.getElementById("searchInput"),
+      metaInfo: document.getElementById("metaInfo"),
+      isnadText: document.getElementById("isnadText"),
+      graphBox: document.getElementById("graphBox"),
+      narratorCard: document.getElementById("narratorCard"),
+      diffA: document.getElementById("diffA"),
+      diffB: document.getElementById("diffB"),
+      diffOut: document.getElementById("diffOut"),
+      verseKey: document.getElementById("verseKey"),
+      verseResults: document.getElementById("verseResults"),
+      notesList: document.getElementById("notesList"),
+      notesCount: document.getElementById("notesCount")
+    };
+
+    // قاعدة رجال مبدئية قابلة للتوسعة عبر data/narrators.json
+    let narratorsDb = {
+      "زرارة": { rank: "من أصحاب الإجماع", note: "راجع الكشي وملاحظات الميرداماد؛ مشترك/مختلف في بعض القرائن." },
+      "أبان بن عثمان": { rank: "ثقة / أصحاب الإجماع", note: "له كتب وأصول؛ راجع مواضع ذكره في الكشي والاستبصار." },
+      "علي بن الحكم": { rank: "ثقة جليل", note: "من مشايخ الكافي والتهذيب." },
+      "أحمد بن محمد": { rank: "أحمد بن محمد بن عيسى الأشعري", note: "راجع التمييز بينه وبين ابن أبي نصر." }
+    };
+
+    let versesDb = {
+      "2:124": [
+        { book: "التبيان", ref: "ج1، ص448", note: "بحث في الإمامة والعهد والظالمين." },
+        { book: "تفسير العياشي", ref: "ج1، ص63", note: "روايات متعلقة بالآية." }
+      ]
     };
 
     let books = [];
+    let notes = JSON.parse(localStorage.getItem("mahdawi_research_notes_v1") || "[]");
 
-    function normalizeBase(url) {
-      return (url || DEFAULT_LIBRARY_BASE).trim().replace(/\/+$/, "");
+    function renderNotes() {
+      els.notesCount.textContent = notes.length;
+      els.notesList.innerHTML = notes.length
+        ? notes.map((n, i) => `<div class="note-item"><div><strong>${n.book || "عام"}</strong> — ${n.text}</div><button class="btn" style="margin-top:6px;padding:2px 8px;font-size:0.76rem;" onclick="removeNote(${i})">حذف</button></div>`).join("")
+        : `<div class="status">لا توجد مقتطفات محفوظة بعد.</div>`;
     }
+    window.removeNote = (i) => { notes.splice(i, 1); localStorage.setItem("mahdawi_research_notes_v1", JSON.stringify(notes)); renderNotes(); };
 
-    function normalizePath(path) {
-      const cleaned = (path || DEFAULT_BOOKS_PATH).trim().replace(/^\/+/, "");
-      return cleaned.endsWith(".jso") ? `${cleaned}n` : cleaned;
-    }
+    // تفكيك السند إلى سلسلة (راوٍ -> عن -> راوٍ)
+    function parseIsnad() {
+      const raw = els.isnadText.value.trim();
+      const parts = raw.split(/\s*(?:،|,|عن|حدثنا|أخبرنا|قال:)\s*/i).map(s => s.trim()).filter(Boolean);
+      const chain = parts.slice(0, 8);
+      els.graphBox.innerHTML = "";
+      const wrap = document.createElement("div");
+      wrap.className = "chain";
 
-    function getBridgeConfig() {
-      const paramBase = params.get("library");
-      const baseUrl = normalizeBase(
-        paramBase || localStorage.getItem(STORAGE_KEYS.baseUrl) || DEFAULT_LIBRARY_BASE
-      );
-      const booksPath = normalizePath(
-        localStorage.getItem(STORAGE_KEYS.booksPath) || DEFAULT_BOOKS_PATH
-      );
-      return { baseUrl, booksPath };
-    }
-
-    function setStatus(msg, type = "") {
-      els.statusBox.textContent = msg;
-      els.statusBox.className = `status ${type}`.trim();
-    }
-
-    function setActiveTab(tabName) {
-      const validTab = els.panels[tabName] ? tabName : "isnad";
-      els.tabs.forEach(t => t.classList.toggle("active", t.dataset.tab === validTab));
-      Object.entries(els.panels).forEach(([key, el]) => {
-        el.style.display = key === validTab ? "block" : "none";
-      });
-      const url = new URL(window.location);
-      url.searchParams.set("tab", validTab);
-      window.history.replaceState({}, "", url);
-    }
-
-    function buildResearchUrl(bookId) {
-      const url = new URL(RESEARCH_BASE_URL);
-      if (bookId) url.searchParams.set("book", bookId);
-      const q = els.queryInput.value.trim();
-      if (q) url.searchParams.set("query", q);
-      const cmp = els.compareSelect.value;
-      if (cmp) url.searchParams.set("compare", cmp);
-      const activeTab = document.querySelector(".tab.active")?.dataset.tab;
-      if (activeTab) url.searchParams.set("tab", activeTab);
-      return url.toString();
-    }
-
-    function updateBridgeSnippet() {
-      els.bridgeSnippet.value =
-`<button type="button" onclick="openInResearch(currentBook.id)">تحقيق / أسانيد</button>
-<script>
-function openInResearch(bookId, query = "") {
-  const u = new URL("${RESEARCH_BASE_URL}");
-  if (bookId) u.searchParams.set("book", bookId);
-  if (query) u.searchParams.set("query", query);
-  window.open(u.toString(), "_blank", "noopener");
-}
-<\/script>`;
-    }
-
-    function resolveEpubUrl(epubField, baseUrl) {
-      if (!epubField) return "";
-      if (/^https?:\/\//i.test(epubField)) return epubField;
-      return `${baseUrl}/${epubField.replace(/^\.?\//, "")}`;
-    }
-
-    function renderBookDetails() {
-      const { baseUrl } = getBridgeConfig();
-      const bookId = els.bookSelect.value;
-      const book = books.find(b => b.id === bookId);
-
-      if (!book) {
-        els.detailsCard.style.display = "none";
-        return;
-      }
-
-      els.bookTitle.textContent = book.title || book.id;
-      els.bookMeta.textContent = `المؤلف: ${book.author || "غير مذكور"} | المعرّف: ${book.id}`;
-      els.bookSummary.textContent = book.summary || "";
-      els.epubUrlCode.textContent = resolveEpubUrl(book.epub, baseUrl) || "-";
-
-      const compareBook = books.find(b => b.id === els.compareSelect.value);
-      const pills = [`التصنيف: ${book.category || "عام"}`];
-      if (els.queryInput.value.trim()) pills.push(`استعلام: ${els.queryInput.value.trim()}`);
-      if (compareBook) pills.push(`مقارنة مع: ${compareBook.title}`);
-      els.badges.innerHTML = pills.map(p => `<span class="pill">${p}</span>`).join("");
-
-      els.detailsCard.style.display = "block";
-    }
-
-    function syncUrlParams() {
-      const url = new URL(window.location);
-      const bookId = els.bookSelect.value;
-      const query = els.queryInput.value.trim();
-      const compare = els.compareSelect.value;
-
-      bookId ? url.searchParams.set("book", bookId) : url.searchParams.delete("book");
-      query ? url.searchParams.set("query", query) : url.searchParams.delete("query");
-      compare ? url.searchParams.set("compare", compare) : url.searchParams.delete("compare");
-      window.history.replaceState({}, "", url);
-      renderBookDetails();
-    }
-
-    function populateSelects(selectedBookId, selectedCompareId) {
-      const optionsHtml = books
-        .map(b => `<option value="${b.id}">${b.title} — ${b.author || ""}</option>`)
-        .join("");
-
-      els.bookSelect.innerHTML = `<option value="">-- اختر كتاباً --</option>${optionsHtml}`;
-      els.compareSelect.innerHTML = `<option value="">-- بدون مقارنة --</option>${optionsHtml}`;
-
-      if (selectedBookId && books.some(b => b.id === selectedBookId)) {
-        els.bookSelect.value = selectedBookId;
-      }
-      if (selectedCompareId && books.some(b => b.id === selectedCompareId)) {
-        els.compareSelect.value = selectedCompareId;
-      }
-      renderBookDetails();
-    }
-
-    async function loadBooksIndex() {
-      const { baseUrl, booksPath } = getBridgeConfig();
-      els.libraryHomeBtn.href = baseUrl;
-      els.libraryBaseInput.value = baseUrl;
-      els.booksPathInput.value = booksPath;
-      updateBridgeSnippet();
-
-      const indexUrl = `${baseUrl}/${booksPath}`;
-      setStatus(`جاري تحميل الفهرس من: ${indexUrl}`);
-
-      try {
-        const res = await fetch(indexUrl, { cache: "no-store" });
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        if (!Array.isArray(data)) throw new Error("صيغة books.json ليست مصفوفة");
-
-        books = data;
-        localStorage.setItem(STORAGE_KEYS.cachedBooks, JSON.stringify(books));
-        populateSelects(els.bookSelect.value || initialBookId, els.compareSelect.value || initialCompareId);
-        setStatus(`تم الربط بنجاح — عدد الكتب: ${books.length}`, "ok");
-      } catch (err) {
-        const cached = localStorage.getItem(STORAGE_KEYS.cachedBooks);
-        if (cached) {
-          books = JSON.parse(cached);
-          populateSelects(els.bookSelect.value || initialBookId, els.compareSelect.value || initialCompareId);
-          setStatus(`تعذر الوصول المباشر (${err.message}) — تم عرض النسخة المحفوظة محلياً (${books.length} كتاب).`, "warn");
-        } else {
-          els.bookSelect.innerHTML = `<option value="">تعذر تحميل الفهرس</option>`;
-          setStatus(`فشل الربط (${err.message}). تأكد من وجود الملف data/books.json في المستودع.`, "err");
+      chain.forEach((name, idx) => {
+        const node = document.createElement("div");
+        node.className = "node";
+        node.textContent = name;
+        node.onclick = () => {
+          wrap.querySelectorAll(".node").forEach(n => n.classList.remove("selected"));
+          node.classList.add("selected");
+          const key = Object.keys(narratorsDb).find(k => name.includes(k));
+          const info = key ? narratorsDb[key] : { rank: "غير مفهرس بعد", note: "أضف بياناته في data/narrators.json أو ابحث عنه في كتب الرجال." };
+          els.narratorCard.innerHTML = `<div><strong>${name}</strong></div><div>الرتبة: <span class="ok">${info.rank}</span></div><div style="margin-top:6px;">${info.note}</div>`;
+        };
+        wrap.appendChild(node);
+        if (idx < chain.length - 1) {
+          const edge = document.createElement("span");
+          edge.className = "edge";
+          edge.textContent = "← عن ←";
+          wrap.appendChild(edge);
         }
+      });
+      els.graphBox.appendChild(wrap);
+      if (wrap.firstChild) wrap.firstChild.click();
+    }
+
+    // مقارنة كلمات بسيطة (LCS diff)
+    function runDiff() {
+      const a = els.diffA.value.trim().split(/\s+/);
+      const b = els.diffB.value.trim().split(/\s+/);
+      const m = a.length, n = b.length;
+      const dp = Array.from({ length: m + 1 }, () => Array(n + 1).fill(0));
+      for (let i = m - 1; i >= 0; i--)
+        for (let j = n - 1; j >= 0; j--)
+          dp[i][j] = a[i] === b[j] ? 1 + dp[i + 1][j + 1] : Math.max(dp[i + 1][j], dp[i][j + 1]);
+
+      let i = 0, j = 0, out = [];
+      while (i < m && j < n) {
+        if (a[i] === b[j]) { out.push(a[i++]); j++; }
+        else if (dp[i + 1][j] >= dp[i][j + 1]) out.push(`<del>${a[i++]}</del>`);
+        else out.push(`<ins>${b[j++]}</ins>`);
+      }
+      while (i < m) out.push(`<del>${a[i++]}</del>`);
+      while (j < n) out.push(`<ins>${b[j++]}</ins>`);
+      els.diffOut.innerHTML = out.join(" ");
+    }
+
+    function lookupVerse() {
+      const k = els.verseKey.value.trim();
+      const rows = versesDb[k];
+      els.verseResults.innerHTML = rows
+        ? rows.map(r => `<div class="note-item"><strong>${r.book}</strong> (${r.ref}) — ${r.note}</div>`).join("")
+        : `<div class="status warn">لا توجد مواضع مسجلة للآية <code>${k}</code> في الفهرس الحالي.</div>`;
+    }
+
+    async function loadOptionalIndex(url, fallbackObj) {
+      try {
+        const r = await fetch(url, { cache: "no-store" });
+        if (!r.ok) return fallbackObj;
+        return await r.json();
+      } catch { return fallbackObj; }
+    }
+
+    async function init() {
+      renderNotes();
+      parseIsnad();
+      runDiff();
+      lookupVerse();
+
+      narratorsDb = await loadOptionalIndex(`${RESEARCH_BASE}/data/narrators.json`, narratorsDb);
+      versesDb = await loadOptionalIndex(`${RESEARCH_BASE}/data/verses.json`, versesDb);
+
+      try {
+        const res = await fetch(`${LIB_BASE}/data/books.json`, { cache: "no-store" });
+        books = await res.json();
+        els.bookSelect.innerHTML = books.map(b => `<option value="${b.id}">${b.title}</option>`).join("");
+        const reqBook = params.get("book");
+        if (reqBook && books.some(b => b.id === reqBook)) els.bookSelect.value = reqBook;
+        if (params.get("query")) els.searchInput.value = params.get("query");
+        updateBookMeta();
+        els.status.textContent = `متصل بـ Mahdawi-library (${books.length} كتاب)`;
+        els.status.className = "status ok";
+      } catch (e) {
+        els.status.textContent = `تعذر جلب data/books.json (${e.message})`;
+        els.status.className = "status warn";
       }
     }
 
-    els.tabs.forEach(btn => btn.addEventListener("click", () => setActiveTab(btn.dataset.tab)));
-    els.bookSelect.addEventListener("change", syncUrlParams);
-    els.compareSelect.addEventListener("change", syncUrlParams);
-    els.queryInput.addEventListener("input", syncUrlParams);
-    els.reloadIndexBtn.addEventListener("click", loadBooksIndex);
+    function updateBookMeta() {
+      const b = books.find(x => x.id === els.bookSelect.value);
+      els.metaInfo.textContent = b ? `${b.author || ""} — ${b.category || ""}` : "";
+    }
 
-    els.saveBridgeBtn.addEventListener("click", () => {
-      localStorage.setItem(STORAGE_KEYS.baseUrl, normalizeBase(els.libraryBaseInput.value));
-      localStorage.setItem(STORAGE_KEYS.booksPath, normalizePath(els.booksPathInput.value));
-      const url = new URL(window.location);
-      url.searchParams.delete("library");
-      window.history.replaceState({}, "", url);
-      loadBooksIndex();
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+        btn.classList.add("active");
+        ["isnad", "diff", "verses"].forEach(id => {
+          document.getElementById(`tab-${id}`).style.display = id === btn.dataset.tab ? "block" : "none";
+        });
+      };
     });
 
-    els.copyLinkBtn.addEventListener("click", async () => {
-      const link = buildResearchUrl(els.bookSelect.value);
-      try {
-        await navigator.clipboard.writeText(link);
-        setStatus("تم نسخ رابط التحقيق للكتاب.", "ok");
-      } catch {
-        setStatus(link, "warn");
-      }
-    });
+    document.getElementById("parseIsnadBtn").onclick = parseIsnad;
+    document.getElementById("runDiffBtn").onclick = runDiff;
+    document.getElementById("lookupVerseBtn").onclick = lookupVerse;
+    els.bookSelect.onchange = updateBookMeta;
 
-    els.queryInput.value = initialQuery;
-    setActiveTab(initialTab);
-    loadBooksIndex();
+    document.getElementById("saveIsnadQuoteBtn").onclick = () => {
+      const b = books.find(x => x.id === els.bookSelect.value);
+      notes.unshift({ book: b ? b.title : "مختبر", text: els.isnadText.value.slice(0, 180) });
+      localStorage.setItem("mahdawi_research_notes_v1", JSON.stringify(notes));
+      renderNotes();
+    };
+
+    document.getElementById("exportMdBtn").onclick = () => {
+      const md = `# ملف تحقيق — المكتبة المهدوية\n\n` + notes.map(n => `- **${n.book}**: ${n.text}`).join("\n");
+      const blob = new Blob([md], { type: "text/markdown;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "mahdawi-research.md";
+      a.click();
+    };
+
+    init();
   </script>
 </body>
 </html>
